@@ -447,7 +447,10 @@
           body: new FormData(form),
           headers: { 'Accept': 'application/json' }
         });
-        if (!response.ok) throw new Error('Submission failed');
+        const result = await response.json().catch(() => null);
+        if (!response.ok || !result || (result.success !== true && result.success !== 'true')) {
+          throw new Error(result && result.message ? result.message : 'Submission failed');
+        }
         if (window.goatcounter && typeof window.goatcounter.count === 'function') {
           window.goatcounter.count({ path: 'signup', title: 'Waitlist signup', event: true });
         }
