@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A physician-designed educational maintenance concept for adults approaching goal weight on GLP-1 medication, discussing clinician-supervised treatment changes, or facing loss of access.">
+  <meta property="og:title" content="The Maintenance Plan">
+  <meta property="og:description" content="You lost the weight. Now build support for the maintenance phase.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://munxman.github.io/maintenance-plan/">
+  <meta property="og:image" content="https://munxman.github.io/maintenance-plan/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>The Maintenance Plan | Support the progress you worked for</title>
+  <style>
+    :root {
+      --paper: #f6f3ed;
+      --paper-deep: #ece7dd;
+      --ink: #17211d;
+      --muted: #5c6861;
+      --line: #cec9bf;
+      --green: #174f3d;
+      --green-dark: #0d382a;
+      --sage: #dce5dc;
+      --white: #fffefa;
+      --focus: #c67c31;
+      --max: 1160px;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid color-mix(in srgb, var(--line), transparent 20%);
+    }
+    .wordmark { font: 700 14px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+    .nav-note { color: var(--muted); font-size: 13px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(360px, .85fr);
+      gap: clamp(42px, 7vw, 96px);
+      padding: clamp(66px, 10vw, 132px) 0 clamp(72px, 9vw, 116px);
+      align-items: start;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .eyebrow::before { content: ''; width: 24px; height: 1px; background: currentColor; }
+    h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; }
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(52px, 7.4vw, 91px);
+      line-height: .97;
+      text-wrap: balance;
+    }
+    .lead {
+      max-width: 660px;
+      margin: 29px 0 0;
+      color: #3f4b45;
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.52;
+      text-wrap: pretty;
+    }
+    .truth {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-top: 28px;
+      padding-top: 23px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 650px;
+    }
+    .truth strong { color: var(--ink); }
+    .new-thought { display: block; margin-top: .55em; }
+    h1 .new-thought, h2 .new-thought { margin-top: .12em; }
+    .question-list { display: block; margin-top: .8em; }
+    .question-list strong { display: block; margin-top: .32em; }
+    .doctor-line {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .doctor-seal {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--green);
+      color: var(--green);
+      font: 600 17px var(--serif);
+      background: var(--white);
+    }
+    .doctor-line strong { display: block; color: var(--ink); font-size: 14px; margin-bottom: 5px; }
+    .doctor-line span { display: block; margin-top: 2px; }
+    .doctor-line a { color: var(--green); text-underline-offset: 3px; }
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: clamp(25px, 4vw, 38px);
+      box-shadow: 0 18px 60px rgba(23, 33, 29, .08);
+      position: sticky;
+      top: 24px;
+    }
+    .form-card h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.02em; }
+    .form-card > p { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+    .field { margin: 0 0 15px; }
+    label { display: block; font-weight: 700; font-size: 12px; letter-spacing: .03em; margin: 0 0 7px; }
+    input, select {
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid #bdb8ad;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 0;
+      padding: 0 13px;
+      font: 15px var(--sans);
+    }
+    input:focus, select:focus { outline: 3px solid color-mix(in srgb, var(--focus), transparent 62%); border-color: var(--focus); }
+    .check { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; margin: 18px 0; }
+    .check input { width: 18px; min-height: 18px; height: 18px; margin: 2px 0 0; }
+    .check label { margin: 0; color: var(--muted); font-weight: 500; line-height: 1.4; letter-spacing: 0; }
+    button {
+      width: 100%; min-height: 53px; border: 0; background: var(--green); color: #fff;
+      font: 750 15px var(--sans); cursor: pointer; transition: background .18s ease, transform .18s ease;
+    }
+    button:hover { background: var(--green-dark); transform: translateY(-1px); }
+    button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    button:disabled { opacity: .65; cursor: wait; transform: none; }
+    .micro { margin: 11px 0 0; color: var(--muted); font-size: 11px; text-align: center; }
+    .success { display: none; padding: 24px 0 8px; }
+    .success h3 { font-family: var(--serif); font-size: 31px; font-weight: 500; margin-bottom: 10px; }
+    .success p { color: var(--muted); }
+    .error { display: none; color: #9a2c24; font-size: 13px; margin-top: 11px; }
+    .band { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper-deep); }
+    .three { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .point { padding: 34px clamp(20px, 3.5vw, 46px); border-right: 1px solid var(--line); }
+    .point:first-child { padding-left: 0; }
+    .point:last-child { border-right: 0; padding-right: 0; }
+    .point b { display: block; font-family: var(--serif); font-size: 25px; font-weight: 500; margin-bottom: 6px; }
+    .point span { color: var(--muted); font-size: 14px; }
+    section { padding: clamp(78px, 10vw, 128px) 0; }
+    .split { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(45px, 9vw, 130px); align-items: start; }
+    h2 { margin: 0; font-size: clamp(40px, 5.5vw, 66px); line-height: 1.03; text-wrap: balance; }
+    .section-kicker { color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 17px; }
+    .copy { color: #3f4b45; font-size: 18px; }
+    .copy p:first-child { margin-top: 0; }
+    .copy strong { color: var(--ink); }
+    .not-app { margin-top: 28px; padding: 24px 26px; border: 1px solid var(--line); background: color-mix(in srgb, var(--white), transparent 35%); }
+    .not-app b { display: block; margin-bottom: 7px; }
+    .trust-section { max-width: 930px; }
+    .trust-intro { max-width: 760px; }
+    .trust-card { margin-top: 34px; padding: clamp(26px, 5vw, 48px); border: 1px solid var(--line); background: var(--white); }
+    .portrait-wrap { position: relative; max-width: 430px; }
+    .portrait-wrap img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .portrait-note {
+      position: absolute;
+      right: -22px;
+      bottom: 24px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 14px 18px;
+      font: 500 14px/1.35 var(--serif);
+      box-shadow: 0 12px 35px rgba(23,33,29,.1);
+    }
+    .credentials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 30px 0; border-block: 1px solid var(--line); }
+    .credential { padding: 17px 18px 17px 0; color: var(--muted); font-size: 12px; }
+    .credential + .credential { border-left: 1px solid var(--line); padding-left: 18px; }
+    .credential strong { display: block; color: var(--ink); font-family: var(--serif); font-size: 21px; font-weight: 500; margin-bottom: 4px; }
+    .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 30px; border-top: 1px solid var(--line); }
+    .proof { padding: 20px 20px 20px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .proof:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+    .proof strong { display: block; color: var(--ink); margin-bottom: 5px; }
+    .source-link { color: var(--green); font-weight: 700; text-underline-offset: 4px; }
+    .modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 55px; }
+    .module { min-height: 260px; border: 1px solid var(--line); background: var(--white); padding: 28px; display: flex; flex-direction: column; }
+    .num { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .14em; }
+    .module h3 { font-family: var(--serif); font-size: 27px; font-weight: 500; margin: 50px 0 10px; }
+    .module p { margin: 0; color: var(--muted); font-size: 14px; }
+    .audience { background: var(--green-dark); color: #f5f2eb; }
+    .audience .section-kicker { color: #a8c5b7; }
+    .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 58px; }
+    .audience h2 { max-width: 500px; }
+    .ticks { list-style: none; padding: 0; margin: 0; }
+    .ticks li { padding: 18px 0 18px 31px; border-bottom: 1px solid rgba(255,255,255,.17); position: relative; font-size: 17px; }
+    .ticks li:first-child { border-top: 1px solid rgba(255,255,255,.17); }
+    .ticks li::before { content: '✓'; position: absolute; left: 0; color: #a8c5b7; }
+    .cohort { text-align: center; max-width: 750px; margin-inline: auto; }
+    .cohort h2 { margin-bottom: 21px; }
+    .cohort p { color: var(--muted); font-size: 18px; }
+    .price { font: 500 clamp(44px, 6vw, 70px)/1 var(--serif); margin: 34px 0 7px; }
+    .price-note { color: var(--muted); font-size: 13px; }
+    .cohort .button-link { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; background: var(--green); color: #fff; text-decoration: none; font-weight: 750; padding: 0 28px; margin-top: 28px; }
+    .faq { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+    summary { cursor: pointer; font-weight: 700; font-size: 17px; }
+    details p { color: var(--muted); max-width: 800px; }
+    footer { padding: 34px 0 42px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 24px; }
+    .footer-links { display: flex; gap: 16px; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+    .hero > div, .form-card { animation: fadeUp .65s cubic-bezier(.2,.7,.2,1) both; }
+    .form-card { animation-delay: .1s; }
+    @media (max-width: 850px) {
+      .hero, .split, .audience-grid, .trust-section { grid-template-columns: 1fr; }
+      .hero { padding-top: 52px; gap: 46px; }
+      .form-card { position: static; }
+      .three, .modules { grid-template-columns: 1fr; }
+      .point { padding: 24px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .point:last-child { border-bottom: 0; }
+      .module { min-height: 220px; }
+      .proof-grid { grid-template-columns: 1fr; }
+      .proof:nth-child(even) { padding-left: 0; border-left: 0; }
+      .footer-row { flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 26px, var(--max)); }
+      .nav-note { display: none; }
+      h1 { font-size: 49px; }
+      .lead { font-size: 18px; }
+      .form-card { padding: 22px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <div class="wordmark">The Maintenance Plan</div>
+    <div class="nav-note">Educational validation concept · 2026</div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Validation waitlist now open</div>
+        <h1>You lost the weight.<span class="new-thought">Now make a plan to maintain it.</span></h1>
+        <p class="lead">A doctor-designed maintenance plan in development for people approaching goal weight on GLP-1 medication, discussing treatment changes with their clinician, or worried that cost or access may interrupt treatment.</p>
+        <div class="truth"><span>This is general education, not medical care.</span><strong>We are testing a practical plan for a phase many people feel unprepared for.</strong></div>
+        <div class="doctor-line">
+          <div class="doctor-seal" aria-hidden="true">MD</div>
+          <div><strong>Created by a practising family medicine specialist</strong><span>20+ years in clinical work</span><span>42 kg personal weight loss maintained</span><span>Runs a clinic focused on weight management</span></div>
+        </div>
+      </div>
+
+      <aside class="form-card" id="waitlist">
+        <div id="form-wrap">
+          <h3>Help shape the first version</h3>
+          <p>Join the validation waitlist.<span class="new-thought">No payment today.</span></p>
+          <form id="signup-form" action="https://formsubmit.co/ajax/4cf3e3b90dab1016abb0b05e4f5bf47b" method="POST">
+            <input type="hidden" name="_subject" value="New Maintenance Plan validation waitlist signup">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="utm_source" id="utm_source">
+            <input type="hidden" name="utm_medium" id="utm_medium">
+            <input type="hidden" name="utm_campaign" id="utm_campaign">
+            <input type="hidden" name="landing_variant" value="A-maintenance-system">
+            <div class="field">
+              <label for="email">EMAIL</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="stage">WHERE ARE YOU NOW?</label>
+              <select id="stage" name="stage" required>
+                <option value="" selected disabled>Select one</option>
+                <option>Still losing weight on a GLP-1</option>
+                <option>Near or at goal weight</option>
+                <option>Considering medication changes with my clinician</option>
+                <option>Stopping because of cost or access</option>
+                <option>Already regaining weight</option>
+                <option>Not using a GLP-1</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="concern">BIGGEST CONCERN</label>
+              <select id="concern" name="biggest_concern" required>
+                <option value="" selected disabled>Select one</option>
+                <option>Food noise or hunger returning</option>
+                <option>Weight beginning to creep back</option>
+                <option>Loss of muscle or strength</option>
+                <option>Medication cost or insurance loss</option>
+                <option>No clear maintenance plan</option>
+                <option>Knowing when to seek clinical help</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="intent">FOUNDING PRICE: €79 / $89 ONCE</label>
+              <select id="intent" name="price_intent" required>
+                <option value="" selected disabled>Would you consider joining?</option>
+                <option>Yes, if the program fits my needs</option>
+                <option>Maybe, I need to see the details</option>
+                <option>No, that is above my budget</option>
+              </select>
+            </div>
+            <div class="check">
+              <input id="consent" name="consent" type="checkbox" value="yes" required>
+              <label for="consent">I explicitly consent to Bshibb OÜ processing my email and selected answers to assess demand, contact me about this validation project, and invite me to a possible launch.<span class="new-thought">I understand my answers may reveal health-related information, I can withdraw consent at any time, and I have read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+            </div>
+            <button type="submit">Join the validation waitlist</button>
+            <p class="micro">No spam.<span class="new-thought">Unsubscribe at any time.</span><span class="new-thought">Please do not submit medical details.</span><span class="new-thought">Medication changes belong with your prescribing clinician.</span></p>
+            <div class="error" id="form-error" role="alert">Something went wrong. Please try again.</div>
+          </form>
+        </div>
+        <div class="success" id="success" role="status">
+          <h3>You are on the list.</h3>
+          <p>Thank you.<span class="new-thought">Your stage and priorities will directly shape what we build first.</span></p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="band">
+      <div class="wrap three">
+        <div class="point"><b>Not another tracker</b><span>No obsessive logging or generic calorie dashboard.</span></div>
+        <div class="point"><b>Built for maintenance decisions</b><span>Goal weight, ongoing maintenance, reduced access, or clinician-supervised treatment changes.</span></div>
+        <div class="point"><b>Clear clinical boundaries</b><span>Education and preparation, never medication or dosing instructions.</span></div>
+      </div>
+    </div>
+
+    <section class="wrap trust-section" id="about">
+      <div class="trust-intro">
+        <div class="section-kicker">Why trust this test</div>
+        <h2>This is an anonymous demand test.<span class="new-thought">It will not be an anonymous sale.</span></h2>
+      </div>
+      <div class="trust-card">
+        <div class="copy">
+          <p><strong>The concept was created by a practising family medicine specialist</strong> with more than 20 years of clinical work, personal experience of losing 42 kg and maintaining that loss, and experience running a clinic focused on weight management.</p>
+          <p>The physician and clinic are intentionally unnamed during this early demand test so the result reflects interest in the problem, not recognition of an existing brand.</p>
+          <p>Full identity and credentials would be disclosed before anyone is asked to buy.</p>
+        </div>
+        <div class="credentials">
+          <div class="credential"><strong>20+</strong>years in clinical practice</div>
+          <div class="credential"><strong>42 kg</strong>personal loss maintained</div>
+          <div class="credential"><strong>€0</strong>to join this validation</div>
+        </div>
+        <div class="proof-grid">
+          <div class="proof"><strong>No outcome guarantee</strong>The 42 kg experience is context, not a typical-result claim.</div>
+          <div class="proof"><strong>No hidden treatment offer</strong>No prescribing, dose advice or remote medical relationship.</div>
+          <div class="proof"><strong>No fake social proof</strong>No invented testimonials, patient counts or success rates.</div>
+          <div class="proof"><strong>Validation before production</strong>No product will be built or sold unless demand is real.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split">
+      <div>
+        <div class="section-kicker">The missing middle</div>
+        <h2>There are many tools for losing weight.<span class="new-thought">There is less structure for the maintenance phase.</span></h2>
+      </div>
+      <div class="copy">
+        <p>Injection reminders, calorie counters and before-and-after photos are everywhere.<span class="new-thought">But the questions change near goal weight:</span><span class="question-list"><strong>What happens when appetite returns?</strong><strong>Which signals matter?</strong><strong>How do I protect muscle?</strong><strong>What should I prepare before speaking with my clinician?</strong></span></p>
+        <p>The Maintenance Plan is being designed around that transition, with a repeatable weekly system rather than another stream of motivational content.</p>
+        <div class="not-app"><b>We will not build an app until demand is proven.</b> A possible first version is a focused six-week educational program with simple tools, structured check-ins and general education reviewed for accuracy by a physician, not individual medical review.</div>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-top:0">
+      <div class="section-kicker">What we are testing</div>
+      <h2 style="max-width:760px">A useful maintenance plan should help you do three things.</h2>
+      <div class="modules">
+        <article class="module"><span class="num">01</span><h3>Know your baseline</h3><p>Clarify the routines, strength, appetite patterns and support structure that exist before the transition.</p></article>
+        <article class="module"><span class="num">02</span><h3>Notice drift early</h3><p>Use a small set of understandable signals to recognize when maintenance is becoming harder, without reacting to every fluctuation.</p></article>
+        <article class="module"><span class="num">03</span><h3>Use an educational framework</h3><p>Learn a practical framework for protein, resistance training, food environment and preparing clinician discussions, without replacing individualized advice.</p></article>
+      </div>
+    </section>
+
+    <section class="audience">
+      <div class="wrap audience-grid">
+        <div><div class="section-kicker">Who this is for</div><h2>For people near goal weight who need a clearer maintenance plan.</h2></div>
+        <ul class="ticks">
+          <li>You are nearing goal weight and do not know what maintenance should look like.</li>
+          <li>Cost, insurance or availability may disrupt treatment; any medication change should be discussed with your prescribing clinician.</li>
+          <li>You are worried about hunger, food noise, muscle loss or weight drift.</li>
+          <li>You want clear, practical structure without another intensive diet culture program.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap cohort">
+      <div class="section-kicker">Possible first offer</div>
+      <h2>Six focused weeks.<span class="new-thought">Practical tools for the maintenance phase.</span></h2>
+      <p>We are testing demand before building.</p>
+      <p>If enough people join the validation waitlist, the first version may combine general education reviewed for accuracy by a physician, weekly maintenance tools and a self-guided planning worksheet to discuss with your own clinician where relevant.</p>
+      <p>It will not include individual diagnosis, prescribing or medication instructions.</p>
+      <div class="price">€79 / $89</div>
+      <div class="price-note">Planned one-time founding price. No charge to join the waitlist.</div>
+      <a class="button-link" href="#waitlist">Join the validation waitlist</a>
+    </section>
+
+    <section class="faq">
+      <div class="wrap split">
+        <div><div class="section-kicker">Important boundaries</div><h2>Education cannot replace your own clinician.</h2></div>
+        <div>
+          <details open><summary>Is this medical treatment?</summary><p>No.<span class="new-thought">The proposed product is a general educational and behaviour-support program.</span><span class="new-thought">It will not diagnose, prescribe, recommend doses or replace your treating clinician.</span></p></details>
+          <details><summary>Will it tell me how to taper or stop medication?</summary><p>No.<span class="new-thought">Medication decisions belong with your own clinician.</span><span class="new-thought">The proposed program would help you organize observations and prepare better questions for that conversation.</span></p></details>
+          <details><summary>Do I need to be stopping a GLP-1?</summary><p>No.<span class="new-thought">Maintenance also matters for people continuing treatment at goal weight.</span><span class="new-thought">The focus is long-term weight management, strength and early recognition of drift.</span></p></details>
+          <details><summary>What if I have side effects or urgent symptoms?</summary><p>This concept is not urgent care.<span class="new-thought">For severe abdominal pain, persistent vomiting, dehydration, chest pain, fainting, signs of an allergic reaction, suicidal thoughts or rapidly worsening symptoms, seek urgent medical care or contact local emergency services.</span><span class="new-thought">For side effects, dose questions or stopping decisions, contact your prescribing clinician.</span></p></details>
+          <details><summary>When will it launch?</summary><p>Only after the waitlist shows enough real demand.<span class="new-thought">Early members will be invited first and will help determine the final format.</span></p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-row"><span>© 2026 The Maintenance Plan · Validation project</span><div class="footer-links"><a href="privacy.html">Privacy</a><a href="#about">Why trust this</a></div><span>Educational information only.<span class="new-thought">Not medical advice, diagnosis, prescribing or emergency care.</span><span class="new-thought">For urgent symptoms or a medical emergency, contact local emergency services.</span></span></div></footer>
+
+  <script data-goatcounter="https://maintenanceplan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign'].forEach(key => {
+      const el = document.getElementById(key);
+      if (el) el.value = params.get(key) || '';
+    });
+    const form = document.getElementById('signup-form');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = form.querySelector('button');
+      const error = document.getElementById('form-error');
+      button.disabled = true; button.textContent = 'Joining…'; error.style.display = 'none';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!response.ok) throw new Error('Submission failed');
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count({ path: 'signup', title: 'Waitlist signup', event: true });
+        }
+        document.getElementById('form-wrap').style.display = 'none';
+        document.getElementById('success').style.display = 'block';
+      } catch (e) {
+        error.style.display = 'block';
+        button.disabled = false; button.textContent = 'Join the validation waitlist';
+      }
+    });
+  </script>
+</body>
+</html>
